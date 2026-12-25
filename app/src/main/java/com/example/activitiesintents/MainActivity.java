@@ -1,4 +1,3 @@
-
 package com.example.activitiesintents;
 
 import android.app.Activity;
@@ -15,18 +14,13 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
 
         EditText name = findViewById(R.id.nameInput);
-        EditText department = findViewById(R.id.deptInput);
+        EditText dept = findViewById(R.id.deptInput);
         Button send = findViewById(R.id.sendButton);
 
         send.setOnClickListener(v -> {
-            Intent intent = new Intent(
-                MainActivity.this,
-                SecondActivity.class
-            );
-
+            Intent intent = new Intent(MainActivity.this, SecondActivity.class);
             intent.putExtra("NAME", name.getText().toString());
-            intent.putExtra("DEPT", department.getText().toString());
-
+            intent.putExtra("DEPT", dept.getText().toString());
             startActivity(intent);
         });
     }
